@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "device": "MiTV-ASTR0",
+  "wallpapers": [
+    {
+      "code": "01",
+      "name": "浪客行·宫本武藏",
+      "latin": "MIYAMOTO MUSASHI",
+      "accent": "#FF4E5E",
+      "deep": "#2B1B22",
+      "file": "wallpapers/01-miyamoto-musashi.mp4",
+      "focus": {
+        "x": 0.46,
+        "y": 0.38
+      },
+      "note": "focus = 画面构图重心（0..1），三胶囊与面板按此避开主体"
+    },
+    {
+      "code": "02",
+      "name": "原神·樱花八重神子",
+      "latin": "SAKURA YAE MIKO",
+      "accent": "#FF85BB",
+      "deep": "#5B2A45",
+      "file": "wallpapers/02-sakura-yae-miko.mp4",
+      "focus": {
+        "x": 0.58,
+        "y": 0.34
+      },
+      "note": "focus = 画面构图重心（0..1），三胶囊与面板按此避开主体"
+    },
+    {
+      "code": "03",
+      "name": "海绵宝宝·三友之家",
+      "latin": "SPONGEBOB",
+      "accent": "#FFC43C",
+      "deep": "#2E4A6B",
+      "file": "wallpapers/03-spongebob-conch-street.mp4",
+      "focus": {
+        "x": 0.62,
+        "y": 0.3
+      },
+      "note": "focus = 画面构图重心（0..1），三胶囊与面板按此避开主体"
+    },
+    {
+      "code": "04",
+      "name": "赛博雨夜",
+      "latin": "CYBER RAIN",
+      "accent": "#36F9F6",
+      "deep": "#120A28",
+      "file": "wallpapers/04-cyber-rain-night.mp4",
+      "focus": {
+        "x": 0.34,
+        "y": 0.44
+      },
+      "note": "focus = 画面构图重心（0..1），三胶囊与面板按此避开主体"
+    },
+    {
+      "code": "05",
+      "name": "雨夜的惬意生活",
+      "latin": "COZY RAINY NIGHT",
+      "accent": "#FFB25C",
+      "deep": "#1A1410",
+      "file": "wallpapers/05-cozy-rainy-night.mp4",
+      "focus": {
+        "x": 0.5,
+        "y": 0.36
+      },
+      "note": "focus = 画面构图重心（0..1），三胶囊与面板按此避开主体"
+    },
+    {
+      "code": "06",
+      "name": "鲨鱼作画",
+      "latin": "PAINTING WITH SHARKS",
+      "accent": "#48DCBE",
+      "deep": "#0E2A33",
+      "file": "wallpapers/06-painting-with-sharks.mp4",
+      "focus": {
+        "x": 0.44,
+        "y": 0.4
+      },
+      "note": "focus = 画面构图重心（0..1），三胶囊与面板按此避开主体"
+    },
+    {
+      "code": "07",
+      "name": "秋叶萧萧",
+      "latin": "AUTUMN LEAVES",
+      "accent": "#FF8C42",
+      "deep": "#2A1810",
+      "file": "wallpapers/07-autumn-leaves.mp4",
+      "focus": {
+        "x": 0.56,
+        "y": 0.32
+      },
+      "note": "focus = 画面构图重心（0..1），三胶囊与面板按此避开主体"
+    },
+    {
+      "code": "08",
+      "name": "ATRI·亚托莉",
+      "latin": "ATRI",
+      "accent": "#FF5C6C",
+      "deep": "#101A33",
+      "file": "wallpapers/08-atri.mp4",
+      "focus": {
+        "x": 0.6,
+        "y": 0.42
+      },
+      "note": "focus = 画面构图重心（0..1），三胶囊与面板按此避开主体"
+    }
+  ]
+}

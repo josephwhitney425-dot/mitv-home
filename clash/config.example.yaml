@@ -1,0 +1,72 @@
+# 小米电视 MiTV-ASTR0 · 分流模板
+# 用法：把 rules 段合并进你的订阅配置；proxy-groups 里的名字改成你自己的。
+# 原则：默认全直连，只有确实被墙的目标才走代理。内网与本地回环永不代理。
+
+mixed-port: 7890
+allow-lan: false
+bind-address: '127.0.0.1'
+mode: rule
+log-level: warning
+ipv6: false
+external-controller: '127.0.0.1:9090'
+unified-delay: true
+tcp-concurrent: true
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: redir-host          # 不用 fake-ip：电视上多数 App 不做 SNI 重放
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+    - 114.114.114.114
+  fallback:
+    - 1.1.1.1
+    - 8.8.8.8
+
+# 这一段要替换成你自己的代理组
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - 自动选择
+  - name: 自动选择
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+
+rules:
+  # ---- 内网与保留段：永远直连，且不触发 DNS ----
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR,198.18.0.0/15,DIRECT,no-resolve
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
+  - IP-CIDR6,fc00::/7,DIRECT,no-resolve
+  - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - DOMAIN,localhost,DIRECT
+
+  # ---- 系统连通性探测必须直连，否则电视会误判"无网络" ----
+  - DOMAIN,connectivitycheck.gstatic.com,DIRECT
+  - DOMAIN,connectivitycheck.android.com,DIRECT
+  - DOMAIN-SUFFIX,miui.com,DIRECT
+
+  # ---- 只有这些需要代理 ----
+  - DOMAIN-SUFFIX,youtube.com,PROXY
+  - DOMAIN-SUFFIX,youtu.be,PROXY
+  - DOMAIN-SUFFIX,googlevideo.com,PROXY
+  - DOMAIN-SUFFIX,ytimg.com,PROXY
+  - DOMAIN-SUFFIX,ggpht.com,PROXY
+  - DOMAIN-SUFFIX,googleapis.com,PROXY
+  - DOMAIN-SUFFIX,gstatic.com,PROXY
+  - DOMAIN-SUFFIX,github.com,PROXY
+  - DOMAIN-SUFFIX,githubusercontent.com,PROXY
+  - DOMAIN-SUFFIX,jsdelivr.net,DIRECT     # jsDelivr 国内有节点，直连更快
+
+  # ---- 兜底：一律直连 ----
+  - MATCH,DIRECT

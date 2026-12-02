@@ -1,0 +1,20 @@
+{
+ "spider": "",
+ "wallpaper": "",
+ "sites": [
+  {
+   "key": "qmproxy",
+   "name": "Qm·免代理点播",
+   "type": 1,
+   "api": "http://192.168.2.50:18081/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": ""
+  }
+ ],
+ "lives": [],
+ "parses": [],
+ "flags": [],
+ "ads": []
+}

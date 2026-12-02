@@ -1,0 +1,54 @@
+name: 同步直播源
+
+# 小米电视专用：每天两次把 iptv 仓库探测好的 cn-core.m3u 同步过来。
+# 不在本仓库重复探测 —— 探测要跑几百条流，重复跑纯浪费 Actions 配额。
+on:
+  schedule:
+    - cron: '30 22 * * *'   # UTC 22:30 = 北京 06:30（错开 iptv 仓库的 06:00）
+    - cron: '30 10 * * *'   # UTC 10:30 = 北京 18:30
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-feed
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 拉取上游清单
+        run: |
+          set -e
+          mkdir -p feeds
+          curl -fsSL --retry 3 --retry-delay 5 \
+            https://raw.githubusercontent.com/josephwhitney425-dot/iptv/main/deploy/cn-core.m3u \
+            -o feeds/live.m3u.tmp
+          # 硬门槛：少于 80 条判定上游异常，保留旧文件
+          N=$(grep -c '^#EXTINF' feeds/live.m3u.tmp || true)
+          echo "频道条数：$N"
+          if [ "$N" -lt 80 ]; then
+            echo "上游清单异常（$N < 80），本次不更新"
+            rm -f feeds/live.m3u.tmp
+            exit 0
+          fi
+          mv feeds/live.m3u.tmp feeds/live.m3u
+
+      - name: 提交
+        run: |
+          git config user.name  "mitv-bot"
+          git config user.email "mitv-bot@users.noreply.github.com"
+          if git diff --quiet -- feeds/live.m3u; then
+            echo "无变化，跳过"
+            exit 0
+          fi
+          git add feeds/live.m3u
+          git commit -m "chore: 同步直播源 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

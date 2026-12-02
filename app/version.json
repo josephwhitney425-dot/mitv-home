@@ -1,0 +1,9 @@
+{
+  "device": "MiTV-ASTR0",
+  "package": "com.ts.launch",
+  "versionCode": 3,
+  "versionName": "3.0",
+  "apk": "app/mitv-home.apk",
+  "changelog": "R53 三窗口胶囊桌面：只留 看电影 / 看电视 / 系统工具",
+  "minSdk": 30
+}

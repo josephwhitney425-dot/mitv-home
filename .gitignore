@@ -1,0 +1,6 @@
+# 壁纸 MP4 太大（94MB），不放 Git，走 Release 附件
+wallpapers/*.mp4
+# APK 走 Release
+app/*.apk
+*.tmp
+.DS_Store
